@@ -34,17 +34,6 @@ For Docker Compose, grab [docker-compose.example.yml](docker-compose.example.yml
 
 Steam Game Idler ships for x86_64 only. ARM hosts, such as a Raspberry Pi or an Apple Silicon Mac, run the image through emulation, which works but is slower.
 
-### Unraid
-
-Fetch the template from the Unraid terminal:
-
-```bash
-wget -P /boot/config/plugins/dockerMan/templates-user \
-  https://raw.githubusercontent.com/wielorzeczownik/unraid-templates/main/templates/steam-game-idler.xml
-```
-
-Then in the Docker tab click **Add Container**, pick `steam-game-idler` under **Template** and click **Apply**.
-
 ### Tags
 
 | Tag           | Meaning                                                |
