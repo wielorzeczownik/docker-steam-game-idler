@@ -1,5 +1,5 @@
 # renovate: datasource=github-releases depName=zevnda/steam-game-idler
-ARG SGI_VERSION=6.5.2
+ARG SGI_VERSION=6.6.0
 
 # Download stage, so the .deb never lands in a layer of the final image
 FROM scratch AS sgi
