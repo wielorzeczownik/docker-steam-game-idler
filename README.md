@@ -73,3 +73,9 @@ Steam Game Idler ties a PRO license key to the machine ID. Each container gets i
 The files in this repository (Dockerfile, scripts, workflows) are under the [MIT License](LICENSE).
 
 Steam Game Idler itself is under the [Elastic License 2.0](https://github.com/zevnda/steam-game-idler/blob/main/LICENSE), and the image ships it unchanged. Its license and third-party notices come with it, in `/usr/lib/Steam Game Idler/` inside the image. In short, it lets you run the image for yourself, but not offer Steam Game Idler to other people as a hosted service, and not work around its license key (PRO) checks. Read the full text before you build anything on top of it.
+
+## Disclaimer
+
+Not official and not affiliated with Steam Game Idler, its author or Valve.
+
+The hourglass in the logo is the `hourglass` icon from [Lucide](https://lucide.dev) by Lucide Icons and Contributors, licensed under the [ISC License](https://lucide.dev/license). It was scaled and recolored.
