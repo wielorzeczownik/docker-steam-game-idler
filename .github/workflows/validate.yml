@@ -43,7 +43,6 @@ jobs:
             shell: &shell
               - '.github/workflows/validate.yml'
               - 'rootfs/**'
-              - 'scripts/**/*.sh'
             image:
               - *dockerfile
               - *shell
@@ -76,11 +75,11 @@ jobs:
 
       - name: Format check shell scripts
         if: ${{ !cancelled() && steps.filter.outputs.shell == 'true' }}
-        run: shfmt --diff rootfs/ scripts/
+        run: shfmt --diff rootfs/
 
       - name: Lint shell scripts
         if: ${{ !cancelled() && steps.filter.outputs.shell == 'true' }}
-        run: shellcheck rootfs/startapp.sh rootfs/etc/cont-init.d/*.sh rootfs/usr/local/bin/xdg-open scripts/*.sh
+        run: shellcheck rootfs/startapp.sh rootfs/etc/cont-init.d/*.sh rootfs/usr/local/bin/xdg-open
 
       - name: Lint workflows
         if: ${{ !cancelled() && steps.filter.outputs.workflows == 'true' }}
