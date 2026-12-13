@@ -22,8 +22,8 @@ CI runs these on every pull request. You don't have to run them all locally, sin
 ```bash
 hadolint Dockerfile
 
-shfmt --diff rootfs/ scripts/
-shellcheck rootfs/startapp.sh rootfs/etc/cont-init.d/*.sh scripts/*.sh
+shfmt --diff rootfs/
+shellcheck rootfs/startapp.sh rootfs/etc/cont-init.d/*.sh rootfs/usr/local/bin/xdg-open
 actionlint
 npx prettier --check .
 markdownlint-cli2 "**/*.md"
