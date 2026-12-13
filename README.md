@@ -36,12 +36,11 @@ Steam Game Idler ships for x86_64 only. ARM hosts, such as a Raspberry Pi or an 
 
 ### Tags
 
-| Tag           | Meaning                                                |
-| ------------- | ------------------------------------------------------ |
-| `latest`      | newest stable image                                    |
-| `<version>`   | a specific image release, e.g. `1.2.0`                 |
-| `sgi-<x.y.z>` | newest image with that version of Steam Game Idler     |
-| `next`        | release candidate built from `main`, may be unfinished |
+| Tag           | Meaning                                            |
+| ------------- | -------------------------------------------------- |
+| `latest`      | newest stable image                                |
+| `<version>`   | a specific image release, e.g. `1.2.0`             |
+| `sgi-<x.y.z>` | newest image with that version of Steam Game Idler |
 
 ## Configuration
 
