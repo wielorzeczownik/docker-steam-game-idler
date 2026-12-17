@@ -24,7 +24,7 @@ hadolint Dockerfile
 
 shfmt --diff rootfs/
 shellcheck rootfs/startapp.sh rootfs/etc/cont-init.d/*.sh rootfs/usr/local/bin/xdg-open
-actionlint
+jactionlint
 npx prettier --check .
 markdownlint-cli2 "**/*.md"
 ```
