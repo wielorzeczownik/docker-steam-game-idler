@@ -27,11 +27,9 @@ body:
     id: arch
     attributes:
       label: Host architecture
-      description: The app is x86_64 only, so on ARM it runs under emulation.
       options:
-        - x86_64 (native)
-        - ARM, Apple Silicon (Rosetta)
-        - ARM, Linux (QEMU)
+        - x86_64
+        - ARM64
     validations:
       required: true
 
