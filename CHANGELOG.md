@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/wielorzeczownik/docker-steam-game-idler/compare/v0.2.0...v0.3.0) (2026-12-23)
+
+
+### Added
+
+* build the image for arm64 ([#27](https://github.com/wielorzeczownik/docker-steam-game-idler/issues/27)) ([2626493](https://github.com/wielorzeczownik/docker-steam-game-idler/commit/26264936bb5a74bb39c39f4f3c4b1807fa9f0ffb))
+
 ## [0.2.0](https://github.com/wielorzeczownik/docker-steam-game-idler/compare/v0.1.1...v0.2.0) (2026-12-03)
 
 ### Added
