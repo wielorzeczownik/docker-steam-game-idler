@@ -3,9 +3,9 @@
 .idea/
 .vscode/
 
-# Runtime data from docker-compose.example.yml
+# Runtime data from compose.example.yaml
 config/
-docker-compose.yml
+compose.yaml
 
 # Environment / tooling
 .env

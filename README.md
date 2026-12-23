@@ -29,7 +29,7 @@ docker run -d --name steam-game-idler --restart unless-stopped \
 
 Then open `http://<host>:5800` and sign in to Steam as you would on a desktop.
 
-For Docker Compose, grab [docker-compose.example.yml](docker-compose.example.yml), save it as `docker-compose.yml` and run `docker compose up -d`.
+For Docker Compose, grab [compose.example.yaml](compose.example.yaml), save it as `compose.yaml` and run `docker compose up -d`.
 
 ### Tags
 
