@@ -13,8 +13,6 @@ docker build -t steam-game-idler:dev .
 docker run --rm -p 5800:5800 -v "$PWD/config:/config" steam-game-idler:dev
 ```
 
-The app is x86_64 only. On an ARM machine, add `--platform linux/amd64` to both commands.
-
 ## Checks
 
 CI runs these on every pull request. You don't have to run them all locally, since CI will point out anything that's off:
