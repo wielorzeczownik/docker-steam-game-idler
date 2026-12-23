@@ -2,8 +2,6 @@ services:
   steam-game-idler:
     image: wielorzeczownik/steam-game-idler:latest
     container_name: steam-game-idler
-    # the app ships for x86_64 only, ARM hosts run it through emulation
-    platform: linux/amd64
     environment:
       - TZ=Etc/UTC
       # uncomment to require a login on the web UI

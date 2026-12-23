@@ -22,7 +22,6 @@ The image unpacks the official Linux release of the app, unchanged, on top of [j
 
 ```bash
 docker run -d --name steam-game-idler --restart unless-stopped \
-  --platform linux/amd64 \
   -p 5800:5800 \
   -v "$PWD/config:/config" \
   wielorzeczownik/steam-game-idler:latest
@@ -31,8 +30,6 @@ docker run -d --name steam-game-idler --restart unless-stopped \
 Then open `http://<host>:5800` and sign in to Steam as you would on a desktop.
 
 For Docker Compose, grab [docker-compose.example.yml](docker-compose.example.yml), save it as `docker-compose.yml` and run `docker compose up -d`.
-
-Steam Game Idler ships for x86_64 only. ARM hosts, such as a Raspberry Pi or an Apple Silicon Mac, run the image through emulation, which works but is slower.
 
 ### Tags
 

@@ -101,10 +101,18 @@ jobs:
             !CHANGELOG.md
 
   image:
-    name: Image
+    name: Image (${{ matrix.arch }})
     needs: checks
     if: ${{ !cancelled() && needs.checks.outputs.image == 'true' }}
-    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-26.04
+          - arch: arm64
+            runner: ubuntu-26.04-arm
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     steps:
       - name: Checkout
@@ -122,8 +130,8 @@ jobs:
           push: false
           load: true
           tags: steam-game-idler:test
-          cache-from: type=gha,scope=validate
-          cache-to: type=gha,mode=max,scope=validate
+          cache-from: type=gha,scope=validate-${{ matrix.arch }}
+          cache-to: type=gha,mode=max,scope=validate-${{ matrix.arch }}
 
       - name: Smoke test
         shell: bash
