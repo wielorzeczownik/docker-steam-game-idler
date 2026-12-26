@@ -1,0 +1,7 @@
+#!/bin/sh
+# Needs NOTIFY, and steps aside for WEB_NOTIFICATION, which takes the same notifications
+if [ -n "${NOTIFY:-}" ] && is-bool-val-false "${WEB_NOTIFICATION:-0}"; then
+  echo false
+else
+  echo true
+fi

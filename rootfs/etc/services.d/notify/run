@@ -1,0 +1,59 @@
+#!/usr/bin/python3
+"""Sends the app's desktop notifications through Apprise."""
+
+import itertools
+import os
+import sys
+
+import apprise
+from gi.repository import Gio, GLib
+
+INTERFACE = Gio.DBusNodeInfo.new_for_xml("""
+<node>
+  <interface name="org.freedesktop.Notifications">
+    <method name="Notify">
+      <arg type="s" direction="in"/><arg type="u" direction="in"/>
+      <arg type="s" direction="in"/><arg type="s" direction="in"/>
+      <arg type="s" direction="in"/><arg type="as" direction="in"/>
+      <arg type="a{sv}" direction="in"/><arg type="i" direction="in"/>
+      <arg type="u" direction="out"/>
+    </method>
+  </interface>
+</node>
+""").interfaces[0]
+
+ids = itertools.count(1)
+targets = apprise.Apprise()
+if not targets.add(os.environ["NOTIFY"]):
+    sys.exit("notify: NOTIFY holds no valid Apprise URL")
+
+
+def on_notify(
+    _conn: Gio.DBusConnection,
+    _sender: str,
+    _path: str,
+    _iface: str,
+    _method: str,
+    params: GLib.Variant,
+    invocation: Gio.DBusMethodInvocation,
+) -> None:
+    title, body = params.unpack()[3:5]
+    invocation.return_value(GLib.Variant("(u)", (next(ids),)))
+    targets.notify(title=title, body=body or title)
+
+
+def on_bus(conn: Gio.DBusConnection, _name: str) -> None:
+    conn.register_object("/org/freedesktop/Notifications", INTERFACE, on_notify)
+
+
+loop = GLib.MainLoop()
+Gio.bus_own_name(
+    Gio.BusType.SESSION,
+    "org.freedesktop.Notifications",
+    Gio.BusNameOwnerFlags.NONE,
+    on_bus,
+    None,
+    lambda *_: loop.quit(),
+)
+loop.run()
+sys.exit("notify: lost org.freedesktop.Notifications")

@@ -13,6 +13,8 @@ concurrency:
 env:
   # renovate: datasource=npm depName=prettier
   PRETTIER_VERSION: 3.10.3
+  # renovate: datasource=github-releases depName=astral-sh/uv
+  UV_VERSION: 0.13.14
 
 defaults:
   run:
@@ -29,6 +31,7 @@ jobs:
       pull-requests: read # paths-filter lists the files of the PR
     outputs:
       image: ${{ steps.filter.outputs.image }}
+      python: ${{ steps.filter.outputs.python }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -50,6 +53,11 @@ jobs:
               - *dockerfile
               - *shell
               - '.dockerignore'
+            python:
+              - '.github/workflows/validate.yml'
+              - 'rootfs/etc/services.d/notify/run'
+              - 'pyproject.toml'
+              - 'uv.lock'
             markdown:
               - '.github/workflows/validate.yml'
               - '**/*.md'
@@ -82,7 +90,7 @@ jobs:
 
       - name: Lint shell scripts
         if: ${{ !cancelled() && steps.filter.outputs.shell == 'true' }}
-        run: shellcheck rootfs/startapp.sh rootfs/etc/cont-init.d/*.sh rootfs/usr/local/bin/xdg-open rootfs/usr/local/bin/sgi-show-window
+        run: shellcheck rootfs/startapp.sh rootfs/etc/cont-init.d/*.sh rootfs/usr/local/bin/xdg-open rootfs/usr/local/bin/sgi-show-window rootfs/etc/services.d/notify/disabled
 
       - name: Lint workflows
         if: ${{ !cancelled() && steps.filter.outputs.workflows == 'true' }}
@@ -99,6 +107,46 @@ jobs:
           globs: |
             **/*.md
             !CHANGELOG.md
+
+      - name: Lint Python
+        if: ${{ !cancelled() && steps.filter.outputs.python == 'true' }}
+        uses: astral-sh/ruff-action@278981a28ce3188b1e39527901f38254bf3aac89 # v4.1.0
+        with:
+          version-file: uv.lock
+          args: check
+          src: rootfs/etc/services.d/notify/run
+
+      - name: Format check Python
+        if: ${{ !cancelled() && steps.filter.outputs.python == 'true' }}
+        uses: astral-sh/ruff-action@278981a28ce3188b1e39527901f38254bf3aac89 # v4.1.0
+        with:
+          version-file: uv.lock
+          args: format --check
+          src: rootfs/etc/services.d/notify/run
+
+  python:
+    name: Python
+    needs: checks
+    if: ${{ !cancelled() && needs.checks.outputs.python == 'true' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Type check
+        run: uv run --locked mypy rootfs/etc/services.d/notify/run
 
   image:
     name: Image (${{ matrix.arch }})
