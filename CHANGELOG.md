@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/wielorzeczownik/docker-steam-game-idler/compare/v0.3.0...v0.4.0) (2026-12-26)
+
+
+### Added
+
+* **app:** update Steam Game Idler to 6.6.2 ([#30](https://github.com/wielorzeczownik/docker-steam-game-idler/issues/30)) ([d6f35f5](https://github.com/wielorzeczownik/docker-steam-game-idler/commit/d6f35f5ced02c8d12c88a663a73a470070255321))
+
 ## [0.3.0](https://github.com/wielorzeczownik/docker-steam-game-idler/compare/v0.2.0...v0.3.0) (2026-12-23)
 
 
