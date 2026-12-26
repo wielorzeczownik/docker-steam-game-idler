@@ -14,5 +14,7 @@ GTK_THEME=Adwaita:dark yad --class=SgiRestore --borders=$(((DISPLAY_HEIGHT - 120
   --text="Steam Game Idler is running in the background" --text-align=center \
   --button='Show window:sgi-show-window' --buttons-layout=center --no-escape &
 trap 'kill $!' EXIT
+# The app window has to map after the button to stack above it
+timeout 10 xdotool search --sync --onlyvisible --class SgiRestore >/dev/null || true
 
 "/usr/bin/Steam Game Idler"
