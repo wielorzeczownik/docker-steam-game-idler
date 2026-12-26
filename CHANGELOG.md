@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.6.0](https://github.com/wielorzeczownik/docker-steam-game-idler/compare/v0.5.0...v0.6.0) (2026-12-26)
+
+
+### Added
+
+* **app:** run the app on the base image's D-Bus session bus ([#40](https://github.com/wielorzeczownik/docker-steam-game-idler/issues/40)) ([743a467](https://github.com/wielorzeczownik/docker-steam-game-idler/commit/743a467b987a7619ce910ad929a231979107e588))
+* **notify:** send the app's notifications through Apprise ([#43](https://github.com/wielorzeczownik/docker-steam-game-idler/issues/43)) ([4145dfe](https://github.com/wielorzeczownik/docker-steam-game-idler/commit/4145dfe1196cc2bd14bb226e55addc6f74614baa))
+
+
+### Fixed
+
+* **app:** keep the restore button under the app window ([#42](https://github.com/wielorzeczownik/docker-steam-game-idler/issues/42)) ([3e450ac](https://github.com/wielorzeczownik/docker-steam-game-idler/commit/3e450ac3d6abaa9b588cda0c6d0914aeedbe8717))
+* **deps:** track the base image's v4 tag ([#44](https://github.com/wielorzeczownik/docker-steam-game-idler/issues/44)) ([3f44506](https://github.com/wielorzeczownik/docker-steam-game-idler/commit/3f4450617d96cd775c8d4a46e0b31c92e7c8b741))
+
 ## [0.5.0](https://github.com/wielorzeczownik/docker-steam-game-idler/compare/v0.4.0...v0.5.0) (2026-12-26)
 
 
