@@ -1,0 +1,4 @@
+#!/bin/sh
+# A second launch shows a window closed to the tray, but leaves a minimized one minimized
+"/usr/bin/Steam Game Idler"
+xdotool search --name '^Steam Game Idler$' windowactivate %@

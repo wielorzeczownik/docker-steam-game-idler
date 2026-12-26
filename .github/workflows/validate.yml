@@ -82,7 +82,7 @@ jobs:
 
       - name: Lint shell scripts
         if: ${{ !cancelled() && steps.filter.outputs.shell == 'true' }}
-        run: shellcheck rootfs/startapp.sh rootfs/etc/cont-init.d/*.sh rootfs/usr/local/bin/xdg-open
+        run: shellcheck rootfs/startapp.sh rootfs/etc/cont-init.d/*.sh rootfs/usr/local/bin/xdg-open rootfs/usr/local/bin/sgi-show-window
 
       - name: Lint workflows
         if: ${{ !cancelled() && steps.filter.outputs.workflows == 'true' }}
@@ -139,14 +139,15 @@ jobs:
           set -euo pipefail
           docker run -d --name sgi -p 5800:5800 steam-game-idler:test
           for _ in $(seq 1 30); do
-            if curl -fsS -o /dev/null http://localhost:5800 && docker exec sgi pgrep -x 'Steam Game Idle' >/dev/null; then
-              echo "Web UI is up and the app is running."
+            if curl -fsS -o /dev/null http://localhost:5800 && docker exec sgi pgrep -x 'Steam Game Idle' >/dev/null \
+              && docker exec sgi pgrep -x yad >/dev/null; then
+              echo "Web UI, app and restore button are running."
               exit 0
             fi
             sleep 2
           done
           docker logs sgi
-          echo "::error::The web UI or the app did not come up within 60 seconds."
+          echo "::error::The web UI, the app or the restore button did not come up within 60 seconds."
           exit 1
 
       - name: Scan image for vulnerabilities
