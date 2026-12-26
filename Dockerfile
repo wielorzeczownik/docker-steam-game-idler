@@ -26,7 +26,8 @@ LABEL org.opencontainers.image.source="https://github.com/wielorzeczownik/docker
   org.opencontainers.image.authors="wielorzeczownik" \
   org.opencontainers.image.vendor="wielorzeczownik"
 
-# Runtime libraries of the Tauri app, plus a session bus and keyring for its stored credentials.
+# Runtime libraries of the Tauri app, plus a keyring for its stored credentials. Without dbus-x11,
+# dpkg fails on a missing messagebus group, so packages can't be installed at runtime.
 # The .deb is only unpacked, since its dependency names don't all match Ubuntu's.
 RUN --mount=type=bind,from=sgi,source=/sgi.deb,target=/tmp/sgi.deb \
   add-pkg libsecret-1-0 libayatana-appindicator3-1 libwebkit2gtk-4.1-0 libgtk-3-0 dbus-x11 gnome-keyring ca-certificates zenity xclip xdotool \
