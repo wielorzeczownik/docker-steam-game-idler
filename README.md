@@ -55,11 +55,18 @@ The web viewer comes from the base image, so all of its [environment variables](
 | `DARK_MODE`                   | no                          | `0`       | `1` gives the window frame a dark theme              |
 | `DISPLAY_WIDTH` / `_HEIGHT`   | no                          | `1920`    | size of the virtual screen (height defaults to 1080) |
 | `KEEP_APP_RUNNING`            | no                          | `1`       | `0` stops the container when the app quits           |
+| `NOTIFY`                      | no                          | -         | [Apprise URL](#notifications) for notifications      |
 
 [tz]: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 > [!WARNING]
 > Whoever reaches port 5800 controls your Steam account. Don't expose it to the internet. Keep it on your LAN or behind a VPN, and turn on `WEB_AUTHENTICATION` if others share the network.
+
+### Notifications
+
+Without setup, the app's notifications (such as new free games) go nowhere. Set `NOTIFY` to an [Apprise URL](https://github.com/caronc/apprise/wiki) to get them on Telegram, Discord, ntfy, email and more, for example `NOTIFY=ntfy://ntfy.sh/my-topic`. Separate several URLs with a space.
+
+`WEB_NOTIFICATION=1` shows them in the browser instead, but only while the web viewer is open over HTTPS (`SECURE_CONNECTION=1`). When both are set, `WEB_NOTIFICATION` wins.
 
 ### PRO license
 

@@ -26,11 +26,10 @@ LABEL org.opencontainers.image.source="https://github.com/wielorzeczownik/docker
   org.opencontainers.image.authors="wielorzeczownik" \
   org.opencontainers.image.vendor="wielorzeczownik"
 
-# Runtime libraries of the Tauri app, plus a keyring for its stored credentials. Without dbus-x11,
-# dpkg fails on a missing messagebus group, so packages can't be installed at runtime.
-# The .deb is only unpacked, since its dependency names don't all match Ubuntu's.
+# App libraries, a keyring for the Steam session and Apprise for NOTIFY. dbus-x11 keeps the
+# messagebus group dpkg needs. The .deb is only unpacked: its dependency names don't match Ubuntu's.
 RUN --mount=type=bind,from=sgi,source=/sgi.deb,target=/tmp/sgi.deb \
-  add-pkg libsecret-1-0 libayatana-appindicator3-1 libwebkit2gtk-4.1-0 libgtk-3-0 dbus-x11 gnome-keyring ca-certificates zenity xclip xdotool \
+  add-pkg libsecret-1-0 libayatana-appindicator3-1 libwebkit2gtk-4.1-0 libgtk-3-0 dbus-x11 gnome-keyring ca-certificates zenity xclip xdotool apprise python3-gi \
   && dpkg -x /tmp/sgi.deb / \
   && mkdir -p /etc/gtk-3.0 \
   && printf '[Settings]\ngtk-enable-animations=0\n' >/etc/gtk-3.0/settings.ini \

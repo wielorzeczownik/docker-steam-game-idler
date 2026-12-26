@@ -1,0 +1,30 @@
+[project]
+name = "docker-steam-game-idler"
+version = "0.0.0"
+requires-python = ">=3.12"
+
+[dependency-groups]
+lint = ["ruff==0.17.7"]
+dev = [
+  { include-group = "lint" },
+  "mypy==2.4.1",
+]
+
+[tool.ruff]
+line-length = 80
+target-version = "py312"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = ["D", "COM812", "ISC001", "CPY001"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+warn_unreachable = true
