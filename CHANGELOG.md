@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.5.0](https://github.com/wielorzeczownik/docker-steam-game-idler/compare/v0.4.0...v0.5.0) (2026-12-26)
+
+
+### Added
+
+* **app:** restart the app when it quits or crashes ([#39](https://github.com/wielorzeczownik/docker-steam-game-idler/issues/39)) ([6bdd21d](https://github.com/wielorzeczownik/docker-steam-game-idler/commit/6bdd21deb432bfc05659ac75f66d2bcc09179421))
+
+
+### Fixed
+
+* **app:** add a button that brings back a closed or minimized window ([#37](https://github.com/wielorzeczownik/docker-steam-game-idler/issues/37)) ([b3bff57](https://github.com/wielorzeczownik/docker-steam-game-idler/commit/b3bff5744e8d8c348170681002e280c25c166fa1))
+
 ## [0.4.0](https://github.com/wielorzeczownik/docker-steam-game-idler/compare/v0.3.0...v0.4.0) (2026-12-26)
 
 
