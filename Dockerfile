@@ -7,7 +7,7 @@ ARG SGI_VERSION
 ARG TARGETARCH
 ADD https://github.com/zevnda/steam-game-idler/releases/download/${SGI_VERSION}/Steam.Game.Idler_${SGI_VERSION}_Linux_${TARGETARCH}.deb /sgi.deb
 
-FROM jlesage/baseimage-gui:ubuntu-24.04-v4.15.1@sha256:7d8766b2ecbd03073aff5446186c5304fa86dfe42365af87fbe1224e97945241
+FROM jlesage/baseimage-gui:ubuntu-24.04-v4@sha256:c20071b2ea635a80fbf0ceba3cfae40c1478a5426c8c6c329230dc7e3248847e
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
