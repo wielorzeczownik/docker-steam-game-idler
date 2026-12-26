@@ -1,15 +1,12 @@
 #!/bin/sh
 set -eu
 
-# The keyring holds the Steam session, so it needs a bus and an unlocked secrets daemon
-[ -n "${SGI_SESSION:-}" ] || SGI_SESSION=1 exec dbus-run-session -- "$0"
-
-export HOME=/config
 # Xvnc has no GPU, so keep WebKitGTK off its DMA-BUF renderer
 export WEBKIT_DISABLE_DMABUF_RENDERER=1
 cd /config
 
-echo "" | gnome-keyring-daemon --unlock --components=secrets >/dev/null
+# The keyring holds the Steam session. --replace takes over from the one left by an app restart
+echo "" | gnome-keyring-daemon --replace --unlock --components=secrets >/dev/null
 
 # There's no tray to bring back a window closed to it, so keep a "Show window" button under the
 # app window
