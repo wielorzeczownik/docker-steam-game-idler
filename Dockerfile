@@ -15,6 +15,8 @@ ARG SGI_VERSION
 
 # The base image defaults to en_US.UTF-8, which it doesn't ship
 ENV LANG=C.UTF-8
+# Restart the app when it quits or crashes, instead of stopping the container
+ENV KEEP_APP_RUNNING=1
 
 LABEL org.opencontainers.image.source="https://github.com/wielorzeczownik/docker-steam-game-idler" \
   org.opencontainers.image.url="https://github.com/wielorzeczownik/docker-steam-game-idler" \
