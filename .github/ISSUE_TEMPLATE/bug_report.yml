@@ -49,5 +49,5 @@ body:
     id: logs
     attributes:
       label: Container logs
-      description: Output of `docker logs steam-game-idler`. If the app itself misbehaves, also attach `config/com.zevnda.steam-game-idler/cache/steamutility.log`.
+      description: Output of `docker logs steam-game-idler`.
       render: text
