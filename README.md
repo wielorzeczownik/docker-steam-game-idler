@@ -54,6 +54,7 @@ The web viewer comes from the base image, so all of its [environment variables](
 | `WEB_AUTHENTICATION_PASSWORD` | with `WEB_AUTHENTICATION=1` | -         | password for the web viewer                          |
 | `DARK_MODE`                   | no                          | `0`       | `1` gives the window frame a dark theme              |
 | `DISPLAY_WIDTH` / `_HEIGHT`   | no                          | `1920`    | size of the virtual screen (height defaults to 1080) |
+| `KEEP_APP_RUNNING`            | no                          | `1`       | `0` stops the container when the app quits           |
 
 [tz]: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
