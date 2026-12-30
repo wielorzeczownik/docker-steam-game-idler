@@ -31,7 +31,7 @@ CI also builds the image, checks that the web UI and the app start, and scans th
 
 ## Updating Steam Game Idler
 
-Renovate opens a pull request when a new Steam Game Idler release appears. It bumps `SGI_VERSION` in the Dockerfile, and merging it publishes a new image. To do it by hand, change `SGI_VERSION` and commit it as `feat(app): update Steam Game Idler to x.y.z`.
+Renovate opens a pull request when a new Steam Game Idler release appears. It bumps `SGI_VERSION` in the Dockerfile, and merging it publishes a new image. To do it by hand, change `SGI_VERSION` and commit it as `fix(app): update Steam Game Idler to x.y.z` for a patch release, or as `feat(app): ...` for a minor or major one.
 
 ## Commits and pull requests
 

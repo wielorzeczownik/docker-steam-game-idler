@@ -13,9 +13,14 @@
   "packageRules": [
     {
       "matchPackageNames": ["zevnda/steam-game-idler"],
-      "semanticCommitType": "feat",
+      "semanticCommitType": "fix",
       "semanticCommitScope": "app",
       "commitMessageTopic": "Steam Game Idler"
+    },
+    {
+      "matchPackageNames": ["zevnda/steam-game-idler"],
+      "matchUpdateTypes": ["major", "minor"],
+      "semanticCommitType": "feat"
     }
   ]
 }
